@@ -117,6 +117,18 @@
     <ClInclude Include="InterpolationFixes.h">
       <Filter>Header Files\Patches</Filter>
     </ClInclude>
+    <ClInclude Include="include\SA2EnumsNew.h">
+      <Filter>Header Files\include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\SA2FunctionsNew.h">
+      <Filter>Header Files\include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\SA2StructsNew.h">
+      <Filter>Header Files\include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\SA2VariablesNew.h">
+      <Filter>Header Files\include</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp">
