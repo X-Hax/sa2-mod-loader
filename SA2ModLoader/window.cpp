@@ -87,7 +87,7 @@ static void change_resolution(int w, int h, BOOL windowed)
 
 static DWORD get_base_window_style()
 {
-	// Keep the parent's last frame from covering the rendering child on Wine Wayland.
+	// Keep the parent's last frame from covering the rendering child on Linux
 	return WS_VISIBLE | (windowWrapper ? WS_CLIPCHILDREN : 0);
 }
 
@@ -186,7 +186,7 @@ static void Activate(bool activating)
 		WindowActive = 0;
 
 		// Fix a potential vanilla crash by checking if the sound system pointer is not empty before using it
-		if (*(intptr_t*)0x1A55998) 
+		if (*(intptr_t*)0x1A55998)
 			StopSounds();
 		StopInputs();
 	}
@@ -201,7 +201,7 @@ static bool DrawBackground(HWND handle, WPARAM wParam)
 
 	Gdiplus::Graphics gfx((HDC)wParam);
 	gfx.SetInterpolationMode(Gdiplus::InterpolationModeHighQualityBicubic);
-	
+
 	RECT rect;
 	GetClientRect(handle, &rect);
 
@@ -399,9 +399,9 @@ void PatchWindow(const LoaderSettings& settings, std::wstring& borderimg)
 		wsW = GetSystemMetrics(SM_CXSCREEN);
 		wsH = GetSystemMetrics(SM_CYSCREEN);
 	}
-	
+
 	DWORD dwStyle = get_base_window_style() | WS_CAPTION | WS_SYSMENU;
-	
+
 	if (windowResize)
 	{
 		dwStyle |= WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SIZEBOX;
@@ -487,7 +487,7 @@ void PatchWindow(const LoaderSettings& settings, std::wstring& borderimg)
 			windowWrapper = false;
 			return;
 		}
-		
+
 		direct3d::change_dest_window(innerWindow);
 
 		// Position the inner window properly
