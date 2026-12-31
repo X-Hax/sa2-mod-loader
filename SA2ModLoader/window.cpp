@@ -85,6 +85,12 @@ static void change_resolution(int w, int h, BOOL windowed)
 	}
 }
 
+static DWORD get_base_window_style()
+{
+	// Keep the parent's last frame from covering the rendering child on Wine Wayland.
+	return WS_VISIBLE | (windowWrapper ? WS_CLIPCHILDREN : 0);
+}
+
 static void enable_fullscreen_mode(HWND handle)
 {
 	IS_FULLSCREEN = true;
@@ -118,7 +124,7 @@ static void enable_fullscreen_mode(HWND handle)
 	change_resolution(width, height, true);
 
 	// Apply new position and style
-	SetWindowLongA(handle, GWL_STYLE, WS_POPUP | WS_VISIBLE);
+	SetWindowLongA(handle, GWL_STYLE, get_base_window_style() | WS_POPUP);
 	SetWindowLongA(handle, GWL_EXSTYLE, WS_EX_APPWINDOW);
 	SetWindowPos(handle, nullptr, rect->left, rect->top, width, height, SWP_FRAMECHANGED);
 
@@ -394,7 +400,7 @@ void PatchWindow(const LoaderSettings& settings, std::wstring& borderimg)
 		wsH = GetSystemMetrics(SM_CYSCREEN);
 	}
 	
-	DWORD dwStyle = WS_CAPTION | WS_SYSMENU | WS_VISIBLE;
+	DWORD dwStyle = get_base_window_style() | WS_CAPTION | WS_SYSMENU;
 	
 	if (windowResize)
 	{
@@ -454,7 +460,7 @@ void PatchWindow(const LoaderSettings& settings, std::wstring& borderimg)
 		}
 
 		// Apply fake fullscreen
-		SetWindowLongW(MainWindowHandle, GWL_STYLE, WS_POPUP | WS_VISIBLE);
+		SetWindowLongW(MainWindowHandle, GWL_STYLE, get_base_window_style() | WS_POPUP);
 		SetWindowLongW(MainWindowHandle, GWL_EXSTYLE, WS_EX_APPWINDOW);
 		SetWindowPos(MainWindowHandle, nullptr, screenX, screenY, screenW, screenH, SWP_FRAMECHANGED);
 	}
